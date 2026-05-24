@@ -1,0 +1,15 @@
+name: Docker Image Downloader
+on: workflow_dispatch # 允许你在网页上点击按钮手动触发
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Image
+        run: |
+          docker pull tindy2013/subconverter:latest
+          docker save -o subconverter.tar tindy2013/subconverter:latest
+      - name: Upload Image Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: subconverter-image-tar
+          path: subconverter.tar
